@@ -1,0 +1,36 @@
+# name: Test Secrets with Act
+
+# on:
+#   push:
+#     branches:
+#       - main
+
+# jobs:
+#   check-readme-changes:
+#     uses: ./github/workflows/check-changes-before-publish.yaml
+
+#   run-test:
+#     needs: check-readme-changes
+#     runs-on: ubuntu-latest
+
+#     env:
+#       readme_changed: ${{ needs.check-readme-changes.outputs.readme_changed }}
+
+#     steps:
+#       - name: Checkout Code
+#         if: env.readme_changed == 'true'
+#         uses: actions/checkout@v4
+
+#       - name: Print secrets (LOCAL TEST ONLY)
+#         if: env.readme_changed == 'true'
+#         run: |
+#           echo "---- Testing Secrets with act ----"
+#           echo "README_NAME: ${{ secrets.README_NAME }}"
+#           echo "ENVIRONMENT: ${{ secrets.ENVIRONMENT }}"
+#           echo "-----------------------------------"
+
+#       - name: Do dummy action
+#         if: env.readme_changed == 'true'
+#         run: |
+#           echo "Doing dummy CI/CD actions because README changed"
+#           echo "Secret_length: ${#README_NAME}"
